@@ -19,7 +19,17 @@ const Editor = ({ displayName, language, value, onChange }) => {
     <div className={`editor-container ${open ? "" : "collapsed"}`}>
       <div className="editor-title">
         {displayName}
-        <button onClick={() => setOpen((prevOpen) => !prevOpen)}>o/c</button>
+        <button
+          type="button"
+          className="expand-collapse-btn"
+          onClick={() => setOpen((prevOpen) => !prevOpen)}
+        >
+          {open ? (
+            <i class="fa-solid fa-pen-fancy fa-xl"></i>
+          ) : (
+            <i class="fa-brands fa-openid fa-xl"></i>
+          )}
+        </button>
       </div>
       <ControlledEditor
         onBeforeChange={handleChange}

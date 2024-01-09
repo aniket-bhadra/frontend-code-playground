@@ -30,6 +30,14 @@ body{
   overflow: hidden;
 }
 
+.expand-collapse-btn{
+  margin-left: .5rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
 .editor-title{
   display: flex;
   justify-content: space-between;
