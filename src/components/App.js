@@ -7,14 +7,22 @@ function App() {
   const [html, setHtml] = useState("");
   const [css, setCss] = useState("");
   const [js, setJs] = useState("");
+  const [srcDoc, setSrcDoc] = useState("");
 
-  const srcDoc = `
-    <html> 
-      <body> ${html} </body>
-      <style>${css} </style>
-      <script>${js} </script>
-    </html>
-  `;
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setSrcDoc(`
+      <html> 
+        <body> ${html} </body>
+        <style>${css} </style>
+        <script>${js} </script>
+      </html>
+    `);
+    }, 250);
+
+    return () => clearTimeout(timeout);
+  }, [html, css, js]);
+
   return (
     <>
       <div className="pane top-pane">
@@ -37,7 +45,7 @@ function App() {
           onChange={setJs}
         />
       </div>
-      <div className="pane">
+      <div className="pane output">
         <iframe
           srcDoc={srcDoc}
           title="output"
