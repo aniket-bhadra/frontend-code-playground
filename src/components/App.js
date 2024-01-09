@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Editor from "./Editor";
 
+import "../index.css";
+
 function App() {
   const [html, setHtml] = useState("");
   const [css, setCss] = useState("");
