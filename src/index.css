@@ -21,6 +21,15 @@ body{
   /* max-width: 32.8% !important; */
 }
 
+.editor-container.collapsed{
+  flex-grow: 0;
+}
+
+.editor-container.collapsed .CodeMirror-scroll{
+  width: 0;
+  overflow: hidden;
+}
+
 .editor-title{
   display: flex;
   justify-content: space-between;
