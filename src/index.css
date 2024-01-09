@@ -18,6 +18,7 @@ body{
   flex-direction: column;
   padding: .5rem;
   background-color: hsl(225, 6%, 25%);
+  /* max-width: 32.8% !important; */
 }
 
 .editor-title{
