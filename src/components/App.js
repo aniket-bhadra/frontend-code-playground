@@ -9,6 +9,9 @@ function App() {
   const [css, setCss] = useLocalStorage("css", "");
   const [js, setJs] = useLocalStorage("js", "");
   const [srcDoc, setSrcDoc] = useState("");
+  const [openButtonHtml, setOpenButtonHtml] = useState(true);
+  const [openButtonCss, setOpenButtonCss] = useState(true);
+  const [openButtonJs, setOpenButtonJs] = useState(true);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -27,24 +30,77 @@ function App() {
   return (
     <>
       <div className="pane top-pane">
-        <Editor
-          language="xml"
-          displayName="HTML"
-          value={html}
-          onChange={setHtml}
-        />
-        <Editor
-          language="css"
-          displayName="CSS"
-          value={css}
-          onChange={setCss}
-        />
-        <Editor
-          language="javascript"
-          displayName="JS"
-          value={js}
-          onChange={setJs}
-        />
+        {openButtonHtml ? (
+          <Editor
+            language="xml"
+            displayName="HTML"
+            value={html}
+            onChange={setHtml}
+            open={openButtonHtml}
+            setOpen={setOpenButtonHtml}
+          />
+        ) : (
+          <div style={{ marginRight: "3px" }}>
+            <i
+              className="fa-brands fa-openid fa-xl collapse-button"
+              onClick={() => setOpenButtonHtml((prev) => !prev)}
+            ></i>
+            <div className="minimize">
+              <span>/</span>
+              <span>H</span>
+              <span>T</span>
+              <span>M</span>
+              <span>L</span>
+            </div>
+          </div>
+        )}
+
+        {openButtonCss ? (
+          <Editor
+            language="css"
+            displayName="CSS"
+            value={css}
+            onChange={setCss}
+            open={openButtonCss}
+            setOpen={setOpenButtonCss}
+          />
+        ) : (
+          <div style={{ marginRight: "3px" }}>
+            <i
+              className="fa-brands fa-openid fa-xl collapse-button"
+              onClick={() => setOpenButtonCss((prev) => !prev)}
+            ></i>
+            <div className="minimize">
+              <span>/</span>
+              <span>C</span>
+              <span>S</span>
+              <span>S</span>
+            </div>
+          </div>
+        )}
+
+        {openButtonJs ? (
+          <Editor
+            language="javascript"
+            displayName="JS"
+            value={js}
+            onChange={setJs}
+            open={openButtonJs}
+            setOpen={setOpenButtonJs}
+          />
+        ) : (
+          <div style={{ marginRight: "3px" }}>
+            <i
+              className="fa-brands fa-openid fa-xl collapse-button"
+              onClick={() => setOpenButtonJs((prev) => !prev)}
+            ></i>
+            <div className="minimize">
+              <span>/</span>
+              <span>J</span>
+              <span>S</span>
+            </div>
+          </div>
+        )}
       </div>
       <div className="pane output">
         <iframe

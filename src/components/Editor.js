@@ -10,8 +10,8 @@ import "codemirror/mode/javascript/javascript";
 import "codemirror/mode/css/css";
 import { Controlled as ControlledEditor } from "react-codemirror2";
 
-const Editor = ({ displayName, language, value, onChange }) => {
-  const [open, setOpen] = useState(true);
+const Editor = ({ displayName, language, value, onChange, open, setOpen }) => {
+  // const [open, setOpen] = useState(true);
   const handleChange = (editor, data, value) => {
     onChange(value);
   };
@@ -26,11 +26,7 @@ const Editor = ({ displayName, language, value, onChange }) => {
           className="expand-collapse-btn"
           onClick={() => setOpen((prevOpen) => !prevOpen)}
         >
-          {open ? (
-            <i className="fa-solid fa-pen-fancy fa-xl"></i>
-          ) : (
-            <i className="fa-brands fa-openid fa-xl"></i>
-          )}
+          {open && <i className="fa-solid fa-pen-fancy fa-xl"></i>}
         </button>
       </div>
       <ControlledEditor

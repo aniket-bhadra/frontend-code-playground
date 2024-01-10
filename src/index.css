@@ -88,3 +88,34 @@ body{
 
   /* align-self: stretch  !important; */
 }
+
+.minimize{
+  color: white;
+  display: flex;
+  flex-direction: column;
+  /* transform: rotate(-180deg); */
+  font-size: 15px;
+  font-weight: 20;
+  justify-content: center;
+  align-items: center;
+  width: 28px;
+  height: 280px;
+  position: relative;
+  top: 52px;
+  /* border-right-color:red; */
+  background-color: #1d1e22;
+  border-bottom-left-radius: .5rem;
+  border-bottom-right-radius: .5rem;
+
+}
+
+.collapse-button{
+  margin-left: .5rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  top: 22px;
+  right: 5px;
+}
