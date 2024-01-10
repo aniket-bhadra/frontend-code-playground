@@ -25,9 +25,9 @@ const Editor = ({ displayName, language, value, onChange }) => {
           onClick={() => setOpen((prevOpen) => !prevOpen)}
         >
           {open ? (
-            <i class="fa-solid fa-pen-fancy fa-xl"></i>
+            <i className="fa-solid fa-pen-fancy fa-xl"></i>
           ) : (
-            <i class="fa-brands fa-openid fa-xl"></i>
+            <i className="fa-brands fa-openid fa-xl"></i>
           )}
         </button>
       </div>
