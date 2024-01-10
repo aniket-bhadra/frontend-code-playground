@@ -3,11 +3,12 @@ body{
 }
 
 .top-pane{
-  background-color: hsl(225, 6%, 25%);
+  background-color: #060606;
+  height: 55vh;
 }
 
 .pane{
-  height: 50vh;
+  /* height: 50vh; */
   display: flex;
 }
 
@@ -17,7 +18,7 @@ body{
   flex-basis: 0;
   flex-direction: column;
   padding: .5rem;
-  background-color: hsl(225, 6%, 25%);
+  background-color: #060606;
   /* max-width: 32.8% !important; */
 }
 
@@ -41,11 +42,13 @@ body{
 .editor-title{
   display: flex;
   justify-content: space-between;
-  background-color: hsl(225, 6%, 13%);
+  background-color: #0d0d0d;
   color: white;
   padding: .5rem .5rem .5rem 1rem;
   border-top-right-radius: .5rem;
   border-top-left-radius: .5rem;
+  height: 28px;
+  align-content: stretch !important;
 }
 .CodeMirror{
   height: 100% !important;
@@ -57,16 +60,31 @@ body{
   border-bottom-left-radius: .5rem;
   overflow: hidden;
 }
-/* 
+
 .CodeMirror-scroll{
-  background-color:aqua ;
+  background-color:#1d1e22 ;
 }
-.CodeMirror-wrap{
+/* .CodeMirror-wrap{
   background-color:aqua ;
-}
+} */
 .CodeMirror-sizer{
-  background-color: red;
+  background-color: #1d1e22;
 }
 .CodeMirror-gutter{
-  background-color: red;
-} */
+  background-color: #1d1e22;
+}
+
+.display-title{
+  background-color: #1d1e22;
+  padding: 12px;
+  /* margin-left: -18px; */
+  position: relative;
+  top: 7.5px;
+  right: 16px;
+  z-index: 1;
+  /* height: 100% !important; */
+  width: 62px;
+  /* line-height: 12px; */
+
+  /* align-self: stretch  !important; */
+}

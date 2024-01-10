@@ -18,7 +18,9 @@ const Editor = ({ displayName, language, value, onChange }) => {
   return (
     <div className={`editor-container ${open ? "" : "collapsed"}`}>
       <div className="editor-title">
-        {displayName}
+        <span className="display-title">
+          <span></span> {displayName}
+        </span>
         <button
           type="button"
           className="expand-collapse-btn"
