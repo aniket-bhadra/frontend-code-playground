@@ -38,6 +38,7 @@ function App() {
             onChange={setHtml}
             open={openButtonHtml}
             setOpen={setOpenButtonHtml}
+            displayIcon="/"
           />
         ) : (
           <div style={{ marginRight: "3px" }}>
@@ -46,7 +47,7 @@ function App() {
               onClick={() => setOpenButtonHtml((prev) => !prev)}
             ></i>
             <div className="minimize">
-              <span>/</span>
+              <span className="btn-icon-html">/</span>
               <span>H</span>
               <span>T</span>
               <span>M</span>
@@ -63,6 +64,7 @@ function App() {
             onChange={setCss}
             open={openButtonCss}
             setOpen={setOpenButtonCss}
+            displayIcon="*"
           />
         ) : (
           <div style={{ marginRight: "3px" }}>
@@ -71,7 +73,7 @@ function App() {
               onClick={() => setOpenButtonCss((prev) => !prev)}
             ></i>
             <div className="minimize">
-              <span>/</span>
+              <span className="btn-icon-css">*</span>
               <span>C</span>
               <span>S</span>
               <span>S</span>
@@ -87,6 +89,7 @@ function App() {
             onChange={setJs}
             open={openButtonJs}
             setOpen={setOpenButtonJs}
+            displayIcon="()"
           />
         ) : (
           <div style={{ marginRight: "3px" }}>
@@ -95,7 +98,7 @@ function App() {
               onClick={() => setOpenButtonJs((prev) => !prev)}
             ></i>
             <div className="minimize">
-              <span>/</span>
+              <span className="btn-icon-js">()</span>
               <span>J</span>
               <span>S</span>
             </div>

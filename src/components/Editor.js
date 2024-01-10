@@ -9,8 +9,22 @@ import "codemirror/mode/xml/xml";
 import "codemirror/mode/javascript/javascript";
 import "codemirror/mode/css/css";
 import { Controlled as ControlledEditor } from "react-codemirror2";
+import {
+  marginBottmFinder,
+  backgroundColorFinder,
+  fontFinder,
+  paddingTopFinder,
+} from "./editorStylingLogics/editorStylingLogics";
 
-const Editor = ({ displayName, language, value, onChange, open, setOpen }) => {
+const Editor = ({
+  displayName,
+  language,
+  value,
+  onChange,
+  open,
+  setOpen,
+  displayIcon,
+}) => {
   // const [open, setOpen] = useState(true);
   const handleChange = (editor, data, value) => {
     onChange(value);
@@ -19,7 +33,23 @@ const Editor = ({ displayName, language, value, onChange, open, setOpen }) => {
     <div className={`editor-container ${open ? "" : "collapsed"}`}>
       <div className="editor-title">
         <span className="display-title">
-          <span></span> {displayName}
+          <span
+            style={{
+              position: "relative",
+              bottom: `${marginBottmFinder(displayIcon)}`,
+              right: "6px",
+              backgroundColor: `${backgroundColorFinder(displayIcon)}`,
+              padding: "3.9px",
+              fontSize: `${fontFinder(displayIcon)}`,
+              borderRadius: "35%",
+              paddingTop: `${paddingTopFinder(displayIcon)}`,
+              color: "#060606",
+              fontWeight: "bolder",
+            }}
+          >
+            {displayIcon}
+          </span>
+          {displayName}
         </span>
         <button
           type="button"
