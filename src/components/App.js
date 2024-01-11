@@ -29,6 +29,21 @@ function App() {
 
   return (
     <>
+      {/* modal code------------------------------------------------------------------------------------------------*/}
+      <div id="myModal" className="modal">
+        <div className="modal-content">
+          <p>
+            Oops! This code editor is designed for larger screens. Please try
+            switching to desktop mode, or open it on a laptop or PC. Sorry for
+            the inconvenience.
+          </p>
+          <p>
+            Open the code editor on your desktop or laptop to close this window.
+          </p>
+        </div>
+      </div>
+      {/* ---------------------------------------------------------------------------------------------------------------*/}
+
       <div className="pane top-pane">
         {openButtonHtml ? (
           <Editor
