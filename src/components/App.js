@@ -1,53 +1,45 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Editor from "./Editor";
+import PreviewPane from "./PreviewPane";
 import useLocalStorage from "./hooks/useLocalStorage";
 
 import "../index.css";
+
+const minEditorSize = 20;
+const maxEditorSize = 75;
 
 function App() {
   const [html, setHtml] = useLocalStorage("html", "");
   const [css, setCss] = useLocalStorage("css", "");
   const [js, setJs] = useLocalStorage("js", "");
-  const [srcDoc, setSrcDoc] = useState("");
+  const [editorSize, setEditorSize] = useState(55);
+  const [resizing, setResizing] = useState(false);
   const [openButtonHtml, setOpenButtonHtml] = useState(true);
   const [openButtonCss, setOpenButtonCss] = useState(true);
   const [openButtonJs, setOpenButtonJs] = useState(true);
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setSrcDoc(`
-      <html> 
-        <body> ${html} </body>
-        <style>${css} </style>
-        <script>${js} </script>
-      </html>
-    `);
-    }, 250);
+  const clampSize = (size) => Math.min(maxEditorSize, Math.max(minEditorSize, Math.round(size)));
 
-    return () => clearTimeout(timeout);
-  }, [html, css, js]);
+  const resizeWithPointer = (event) => {
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    const { top, height } = event.currentTarget.parentElement.getBoundingClientRect();
+    const center = event.currentTarget.offsetHeight / 2;
+    setEditorSize(clampSize((event.clientY - top - center) / height * 100));
+  };
+
+  const resizeWithKeyboard = (event) => {
+    const sizes = { ArrowUp: editorSize - 5, ArrowDown: editorSize + 5, Home: minEditorSize, End: maxEditorSize };
+    if (!Object.hasOwn(sizes, event.key)) return;
+    event.preventDefault();
+    setEditorSize(clampSize(sizes[event.key]));
+  };
 
   return (
     <>
-      {/* modal code------------------------------------------------------------------------------------------------*/}
-      <div id="myModal" className="modal">
-        <div className="modal-content">
-          <p>
-            Oops! This code editor is designed for larger screens. Please try
-            switching to desktop mode, or open it on a laptop or PC. Sorry for
-            the inconvenience.
-          </p>
-          <p>
-            Open the code editor on your desktop or laptop to close this window.
-          </p>
-        </div>
-      </div>
-      {/* ---------------------------------------------------------------------------------------------------------------*/}
-
-      <div className="pane top-pane">
+      <div className="pane top-pane" style={{ flexBasis: `${editorSize}%` }}>
         {openButtonHtml ? (
           <Editor
-            language="xml"
+            language="htmlmixed"
             displayName="HTML"
             value={html}
             onChange={setHtml}
@@ -56,7 +48,7 @@ function App() {
             displayIcon="/"
           />
         ) : (
-          <div style={{ marginRight: "3px" }}>
+          <div className="collapsed-editor">
             <i
               className="fa-brands fa-openid fa-xl collapse-button"
               onClick={() => setOpenButtonHtml((prev) => !prev)}
@@ -82,7 +74,7 @@ function App() {
             displayIcon="*"
           />
         ) : (
-          <div style={{ marginRight: "3px" }}>
+          <div className="collapsed-editor">
             <i
               className="fa-brands fa-openid fa-xl collapse-button"
               onClick={() => setOpenButtonCss((prev) => !prev)}
@@ -107,7 +99,7 @@ function App() {
             displayIcon="()"
           />
         ) : (
-          <div style={{ marginRight: "3px" }}>
+          <div className="collapsed-editor">
             <i
               className="fa-brands fa-openid fa-xl collapse-button"
               onClick={() => setOpenButtonJs((prev) => !prev)}
@@ -120,16 +112,25 @@ function App() {
           </div>
         )}
       </div>
-      <div className="pane output">
-        <iframe
-          srcDoc={srcDoc}
-          title="output"
-          sandbox="allow-scripts"
-          frameBorder="0"
-          width="100%"
-          height="100%"
-        />
-      </div>
+      <div
+        className={`preview-divider${resizing ? " resizing" : ""}`}
+        role="separator"
+        aria-label="Resize editors and preview"
+        aria-controls="preview-pane"
+        aria-valuemin={100 - maxEditorSize}
+        aria-valuemax={100 - minEditorSize}
+        aria-valuenow={100 - editorSize}
+        tabIndex={0}
+        onPointerDown={(event) => {
+          if (event.button !== 0 || !event.isPrimary) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          setResizing(true);
+        }}
+        onPointerMove={resizeWithPointer}
+        onLostPointerCapture={() => setResizing(false)}
+        onKeyDown={resizeWithKeyboard}
+      />
+      <PreviewPane html={html} css={css} js={js} />
     </>
   );
 }
