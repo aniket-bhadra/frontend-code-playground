@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 //base css
 import "codemirror/lib/codemirror.css";
 
@@ -9,12 +9,9 @@ import "codemirror/mode/htmlmixed/htmlmixed";
 import "codemirror/mode/javascript/javascript";
 import "codemirror/mode/css/css";
 import { Controlled as ControlledEditor } from "react-codemirror2";
-import {
-  marginBottmFinder,
-  backgroundColorFinder,
-  fontFinder,
-  paddingTopFinder,
-} from "./editorStylingLogics/editorStylingLogics";
+import { backgroundColorFinder } from "./editorStylingLogics/editorStylingLogics";
+
+const COPY_CONFIRMATION_MS = 2000;
 
 const Editor = ({
   displayName,
@@ -26,7 +23,11 @@ const Editor = ({
   displayIcon,
 }) => {
   const editorRef = useRef(null);
+  const copyResetTimer = useRef(null);
   const [clipboardError, setClipboardError] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => () => clearTimeout(copyResetTimer.current), []);
 
   const handleChange = (editor, data, value) => {
     onChange(value);
@@ -36,7 +37,15 @@ const Editor = ({
     try {
       await navigator.clipboard.writeText(value);
       setClipboardError("");
+      setCopied(true);
+      clearTimeout(copyResetTimer.current);
+      copyResetTimer.current = setTimeout(() => {
+        setCopied(false);
+        copyResetTimer.current = null;
+      }, COPY_CONFIRMATION_MS);
     } catch {
+      clearTimeout(copyResetTimer.current);
+      setCopied(false);
       setClipboardError("Copy failed. Use your keyboard’s copy shortcut.");
     }
   };
@@ -58,28 +67,33 @@ const Editor = ({
       <div className="editor-title">
         <span className="display-title">
           <span
-            style={{
-              position: "relative",
-              bottom: `${marginBottmFinder(displayIcon)}`,
-              right: "6px",
-              backgroundColor: `${backgroundColorFinder(displayIcon)}`,
-              padding: "3.9px",
-              fontSize: `${fontFinder(displayIcon)}`,
-              borderRadius: "35%",
-              paddingTop: `${paddingTopFinder(displayIcon)}`,
-              color: "#060606",
-              fontWeight: "bolder",
-            }}
+            className="display-icon"
+            aria-hidden="true"
+            style={{ backgroundColor: backgroundColorFinder(displayIcon) }}
           >
             {displayIcon}
           </span>
-          {displayName}
+          <span className="display-name">{displayName}</span>
         </span>
         <div className="editor-actions">
-          <button type="button" onClick={copyCode} aria-label={`Copy ${displayName}`}>
-            Copy
+          <button
+            type="button"
+            onClick={copyCode}
+            className={`copy-button${copied ? " is-copied" : ""}`}
+            aria-label={copied ? `${displayName} copied to clipboard` : `Copy ${displayName}`}
+            aria-live="polite"
+          >
+            <span className="copy-label copy-label-default">Copy</span>
+            <span className="copy-label copy-label-success" aria-hidden="true">
+              Copied ✓
+            </span>
           </button>
-          <button type="button" onClick={pasteCode} aria-label={`Paste ${displayName}`}>
+          <button
+            type="button"
+            className="paste-button"
+            onClick={pasteCode}
+            aria-label={`Paste ${displayName}`}
+          >
             Paste
           </button>
           <button
